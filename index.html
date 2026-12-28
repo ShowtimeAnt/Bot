@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#07070f">
-<title>EyeTrade V74 · Fixed Feed</title>
+<title>EyeTrade V75 · Leader 85¢ Gate</title>
 <style>
 :root{
   --bg:#07070f;--panel:#12121f;--panel2:#1a152e;
@@ -55,7 +55,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-s
 <div class="wrap row">
 <div>
 <div class="brand">EYETRADE</div>
-<div class="sub">V74 · FIXED FEED · RELIABLE PRICES</div>
+<div class="sub">V75 · LEADER 85¢ GATE · SAME DIRECTION ONLY</div>
 </div>
 <div class="row">
 <span class="pill green">PAPER MODE</span>
@@ -75,26 +75,26 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-s
 </div>
 
 <section class="panel hero">
-<div class="sub">FIXED ENGINE · PRICE FEED PRIORITY · MULTI-TF LAG</div>
+<div class="sub">LAG IDENTIFIED → WAIT FOR LEADER ≥ 85¢ → ENTER FOLLOWER</div>
 <div class="signal" id="headline">CONNECTING...</div>
-<div class="small" id="explanation">Ensuring Coinbase prices stay live.</div>
+<div class="small" id="explanation">Waiting for live prices and leader confirmation.</div>
 <div class="grid" style="margin-top:18px">
 <div class="stat"><label>LEADER</label><b id="leader">—</b></div>
 <div class="stat"><label>FOLLOWER</label><b id="follower">—</b></div>
 <div class="stat"><label>GAP</label><b id="gap">—</b></div>
-<div class="stat"><label>SETUPS</label><b id="setups">0</b></div>
+<div class="stat"><label>LEADER PRICE</label><b id="leaderPrice">—</b></div>
 </div>
 <div class="grid" style="margin-top:12px">
 <div class="stat"><label>TF</label><b id="selectedTf">—</b></div>
 <div class="stat"><label>QUALITY</label><b id="selectedScore">—</b></div>
 <div class="stat"><label>SPREAD</label><b id="selectedSpread">—</b></div>
-<div class="stat"><label>PRIORITY</label><b id="priority">—</b></div>
+<div class="stat"><label>GATE</label><b id="gateStatus">LOCKED</b></div>
 </div>
 <div class="grid" style="margin-top:12px">
-<div class="stat"><label>DYN Q</label><b id="dynQuality">60</b></div>
-<div class="stat"><label>GATE</label><b id="gateStatus">LOCKED</b></div>
-<div class="stat"><label>ALIGN</label><b id="alignmentStatus">—</b></div>
+<div class="stat"><label>DYN Q</label><b id="dynQuality">58</b></div>
 <div class="stat"><label>OPEN</label><b id="openCount">0</b></div>
+<div class="stat"><label>ALIGN</label><b id="alignmentStatus">—</b></div>
+<div class="stat"><label>SETUP</label><b id="setups">0</b></div>
 </div>
 </section>
 
@@ -134,7 +134,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-s
 
 <section class="panel">
 <h2>SIGNALS</h2>
-<div class="small">Prices must be live before signals can form.</div>
+<div class="small">Follower only enters after leader ≥ 85¢ (same direction).</div>
 <div id="signalRows"></div>
 </section>
 
@@ -190,7 +190,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-s
 <div class="log" id="log" style="margin-top:12px"></div>
 </details>
 </section>
-<footer>EYETRADE V74 · FIXED FEED · PAPER ONLY</footer>
+<footer>EYETRADE V75 · LEADER ≥ 85¢ GATE · PAPER ONLY</footer>
 </main>
 
 <div id="tradePopup" style="position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.8);backdrop-filter:blur(8px)">
@@ -217,14 +217,15 @@ const TF={
   "1h":{ms:3600000,windows:[60000,300000,900000,3600000],impulse:[.022,.045,.070,.110],gap:.022,confirm:5,wait:2200,persist:12000,entryCutoff:60}
 };
 const C={
-  storage:"eyetrade_v74",
+  storage:"eyetrade_v75",
   priceAge:5000,bookAge:5000,snapshotAge:15000,quoteAge:5000,
   marketRefresh:40000,bookRefresh:1500,scan:350,
   stake:10,target:0.16,hardStopFloor:0.45,stopDistance:0.10,
   maxOpen:3,maxSpread:0.025,minPrice:0.58,maxPrice:0.80,
   baseMinQuality:58,minLeaderStrength:70,maxCatchup:0.90,
   dynLookback:6,dynRaise:2,dynLower:2,
-  lossCooldownMs:8*60*1000,maxConsecutiveLosses:5
+  lossCooldownMs:8*60*1000,maxConsecutiveLosses:5,
+  leaderMinPrice:0.85   // NEW: leader must be ≥ 85¢
 };
 const $=id=>document.getElementById(id);
 const now=()=>Date.now();
@@ -311,7 +312,26 @@ async function refreshBooks(){if(S.loadingBooks)return;S.loadingBooks=true;const
 
 function profile(coin,e,end){if(!LEADERS.includes(coin)||!fresh(coin))return null;const vals=e.windows.map(ms=>moveAt(coin,ms,end));const valid=vals.map((v,i)=>({v,i})).filter(x=>x.v!=null);if(valid.length<2)return null;const signs=valid.map(x=>Math.sign(x.v));if(signs.some(x=>x!==signs[0])||signs[0]===0)return null;const strong=valid.filter(x=>Math.abs(x.v)>=e.impulse[x.i]);if(strong.length<2)return null;const w=[1.6,1.35,1.15,1];const score=strong.reduce((s,x)=>s+Math.abs(x.v)*w[x.i],0)/strong.reduce((s,x)=>s+w[x.i],0);return{coin,direction:signs[0]>0?"UP":"DOWN",sign:signs[0],score,time:end};}
 function findLeader(e){const avail=LEADERS.map(latest).filter(Boolean);if(avail.length<2)return null;const end=Math.min(...avail.map(p=>p.t));const pros=LEADERS.map(c=>profile(c,e,end)).filter(Boolean).sort((a,b)=>b.score-a.score);if(!pros.length)return null;if(pros[1]&&pros[0].score-pros[1].score<pros[1].score*.12)return null;return pros[0];}
-function lagTest(leader,coin,e){if(coin===leader.coin||!fresh(coin))return null;const valid=[];for(let i=0;i<e.windows.length;i++){const ms=e.windows[i];const lm=moveAt(leader.coin,ms,leader.time),fm=moveAt(coin,ms,leader.time);if(lm==null||fm==null||lm*leader.sign<=0)continue;const gap=(lm-fm)*leader.sign;if(gap>=e.gap*[.4,.6,.8,1.0][i]&&fm*leader.sign>=-.035)valid.push({gap,ms,lm,fm});}if(!valid.length)return null;valid.sort((a,b)=>b.gap-a.gap);const lag=valid[0];const catchup=Math.max(0,lag.fm*leader.sign)/Math.abs(lag.lm);if(catchup>C.maxCatchup)return null;return{coin,leader:leader.coin,direction:leader.direction,gap:lag.gap,catchup,score:valid.length,leaderData:leader};}
+function lagTest(leader,coin,e){
+  if(coin===leader.coin||!fresh(coin))return null;
+  const valid=[];
+  for(let i=0;i<e.windows.length;i++){
+    const ms=e.windows[i];
+    const lm=moveAt(leader.coin,ms,leader.time);
+    const fm=moveAt(coin,ms,leader.time);
+    if(lm==null||fm==null||lm*leader.sign<=0)continue;
+    // STRICT same-direction: follower must be moving the same way (not flat or opposite)
+    if(fm*leader.sign<=0)continue;
+    const gap=(lm-fm)*leader.sign;
+    if(gap>=e.gap*[.4,.6,.8,1.0][i])valid.push({gap,ms,lm,fm});
+  }
+  if(!valid.length)return null;
+  valid.sort((a,b)=>b.gap-a.gap);
+  const lag=valid[0];
+  const catchup=Math.max(0,lag.fm*leader.sign)/Math.abs(lag.lm);
+  if(catchup>C.maxCatchup)return null;
+  return{coin,leader:leader.coin,direction:leader.direction,gap:lag.gap,catchup,score:valid.length,leaderData:leader};
+}
 function signalFor(tf,e){const leader=findLeader(e);if(!leader)return null;const cands=COINS.filter(c=>c!==leader.coin).map(c=>lagTest(leader,c,e)).filter(Boolean).sort((a,b)=>b.gap-a.gap);return cands[0]||null;}
 
 function updateDynamicQuality(){const recent=S.closed.slice(0,C.dynLookback);if(recent.length<3){S.currentDynQuality=C.baseMinQuality;return;}const wins=recent.filter(t=>t.pnl>0).length;const wr=wins/recent.length;const avg=recent.reduce((s,t)=>s+(t.pnl||0),0)/recent.length;let q=C.baseMinQuality;if(wr<0.35||avg<-1.5)q+=C.dynRaise;else if(wr>0.65&&avg>1.5)q=Math.max(55,C.baseMinQuality-C.dynLower);S.currentDynQuality=Math.min(84,Math.max(55,q));}
@@ -322,7 +342,28 @@ function higherTfAligned(tf,dir){if(tf==="1h")return true;if(tf==="15m"){const s
 
 function openPositions(){return S.trades.filter(t=>t.status==="OPEN");}
 function canOpenNew(){return openPositions().length<C.maxOpen&&now()>=S.cooldownUntil&&S.consecutiveLosses<C.maxConsecutiveLosses;}
-function tryEnter(tf,sig,book,quality){if(!canOpenNew())return;const key=tf+"|"+sig.coin;if(openPositions().some(t=>t.key===key))return;const cycle=currentCycle(tf);if(S.locks[tf].window===cycle&&S.locks[tf].lock)return;const entry=book.ask;if(entry>C.maxPrice||entry<C.minPrice)return;const trade={id:"T"+now()+Math.random().toString(36).slice(2,5),key,tf,coin:sig.coin,direction:sig.direction,entry,stake:C.stake,status:"OPEN",openTime:now(),quality,leader:sig.leader,gap:sig.gap,catchup:sig.catchup,target:Math.min(0.88,entry+C.target),stop:Math.max(C.hardStopFloor,entry-C.stopDistance),reason:"Leader "+sig.leader+" lag "+pct(sig.gap)};S.trades.unshift(trade);S.locks[tf]={window:cycle,lock:true};showPopup("OPEN",trade);log("OPEN "+tf+" "+sig.coin+" "+sig.direction+" @ "+cents(entry)+" Q="+quality);saveState();}
+function tryEnter(tf,sig,book,quality,leaderMid){
+  if(!canOpenNew())return;
+  const key=tf+"|"+sig.coin;
+  if(openPositions().some(t=>t.key===key))return;
+  const cycle=currentCycle(tf);
+  if(S.locks[tf].window===cycle&&S.locks[tf].lock)return;
+  const entry=book.ask;
+  if(entry>C.maxPrice||entry<C.minPrice)return;
+  const trade={
+    id:"T"+now()+Math.random().toString(36).slice(2,5),
+    key,tf,coin:sig.coin,direction:sig.direction,entry,stake:C.stake,status:"OPEN",
+    openTime:now(),quality,leader:sig.leader,gap:sig.gap,catchup:sig.catchup,
+    target:Math.min(0.88,entry+C.target),
+    stop:Math.max(C.hardStopFloor,entry-C.stopDistance),
+    reason:"Leader "+sig.leader+" ≥85¢ ("+cents(leaderMid)+") · lag "+pct(sig.gap)
+  };
+  S.trades.unshift(trade);
+  S.locks[tf]={window:cycle,lock:true};
+  showPopup("OPEN",trade);
+  log("OPEN "+tf+" "+sig.coin+" "+sig.direction+" @ "+cents(entry)+" (Leader "+cents(leaderMid)+")");
+  saveState();
+}
 function manageOpenTrades(){for(const t of openPositions()){const b=bookState(t.key,t.direction);if(!b)continue;const bid=b.bestBid;if(bid==null)continue;t.current=bid;t.pnl=(bid-t.entry)*(C.stake/t.entry);let reason=null;if(bid>=t.target)reason="TARGET";else if(bid<=t.stop)reason="STOP";else if(now()-t.openTime>TF[t.tf].ms*0.75)reason="TIME";if(reason){t.status="CLOSED";t.exit=bid;t.exitTime=now();t.exitReason=reason;t.pnl=(t.exit-t.entry)*(C.stake/t.entry);S.closed.unshift(t);S.trades=S.trades.filter(x=>x.id!==t.id);if(t.pnl<=0){S.consecutiveLosses++;if(S.consecutiveLosses>=C.maxConsecutiveLosses)S.cooldownUntil=now()+C.lossCooldownMs;}else S.consecutiveLosses=0;const a=AUDIT.timeframe[t.tf];a.trades++;a.pnl+=t.pnl;if(t.pnl>0)a.wins++;else a.losses++;showPopup("CLOSE",t);log("CLOSE "+t.tf+" "+t.coin+" "+reason+" "+cash(t.pnl));saveState();}}}
 
 function scan(){
@@ -340,18 +381,31 @@ function scan(){
     const sig=signalFor(tf,e);
     S.lastSignals[tf]=sig;
     if(!sig)continue;
-    const key=tf+"|"+sig.coin;
-    const book=bookQuality(key,sig.direction);
-    if(!book){reject("No book",tf,sig);continue;}
-    const quality=computeQuality(sig,book);
+
+    const followerKey=tf+"|"+sig.coin;
+    const followerBook=bookQuality(followerKey,sig.direction);
+    if(!followerBook){reject("No follower book",tf,sig);continue;}
+
+    // NEW RULE: Leader must be ≥ 85¢ on the same direction side
+    const leaderKey=tf+"|"+sig.leader;
+    const leaderBook=bookQuality(leaderKey,sig.direction);
+    if(!leaderBook){reject("No leader book",tf,sig);continue;}
+    if(leaderBook.mid < C.leaderMinPrice){
+      reject("Leader <85¢ ("+cents(leaderBook.mid)+")",tf,sig);
+      continue;
+    }
+
+    const quality=computeQuality(sig,followerBook);
     const aligned=higherTfAligned(tf,sig.direction);
-    signals[tf]={sig,book,quality,aligned};
+    signals[tf]={sig,book:followerBook,quality,aligned,leaderMid:leaderBook.mid};
+
     if(quality<S.currentDynQuality){reject("Low Q "+quality,tf,sig);continue;}
     if(!aligned&&tf!=="1h"){reject("No higher TF",tf,sig);continue;}
     if(sig.leaderData.score*100<C.minLeaderStrength){reject("Weak leader",tf,sig);continue;}
+
     AUDIT.candidates++;
-    if(!best||quality>best.quality)best={tf,sig,book,quality};
-    tryEnter(tf,sig,book,quality);
+    if(!best||quality>best.quality)best={tf,sig,book:followerBook,quality,leaderMid:leaderBook.mid};
+    tryEnter(tf,sig,followerBook,quality,leaderBook.mid);
   }
   S.bestSetup=best;
   manageOpenTrades();
@@ -363,8 +417,46 @@ function scan(){
 }
 function reject(r,tf,sig){AUDIT.rejected++;AUDIT.reasons[r]=(AUDIT.reasons[r]||0)+1;AUDIT.recent.unshift(new Date().toLocaleTimeString()+" · "+tf+" "+(sig?.coin||"")+" · "+r);AUDIT.recent=AUDIT.recent.slice(0,40);}
 
-function renderHero(b){if(!b){$("headline").textContent="SCANNING...";$("explanation").textContent="Prices live · looking for lag.";$("leader").textContent="—";$("follower").textContent="—";$("gap").textContent="—";$("setups").textContent="0";$("selectedTf").textContent="—";$("selectedScore").textContent="—";$("selectedSpread").textContent="—";$("priority").textContent="—";$("gateStatus").textContent="LOCKED";$("alignmentStatus").textContent="—";return;}const{tf,sig,book,quality}=b;$("headline").textContent=tf+" "+sig.coin+" "+sig.direction;$("explanation").textContent="Leader "+sig.leader+" · gap "+pct(sig.gap)+" · Q "+quality;$("leader").textContent=sig.leader;$("follower").textContent=sig.coin;$("gap").textContent=pct(sig.gap);$("setups").textContent=Object.values(S.lastSignals).filter(Boolean).length;$("selectedTf").textContent=tf;$("selectedScore").textContent=quality;$("selectedSpread").textContent=(book.spread*100).toFixed(1)+"¢";$("priority").textContent=quality>=78?"HIGH":quality>=68?"MED":"LOW";$("gateStatus").textContent="OPEN";$("alignmentStatus").textContent=higherTfAligned(tf,sig.direction)?"ALIGNED":"PARTIAL";}
-function renderSignals(sigs){const el=$("signalRows");el.innerHTML="";for(const tf of["1h","15m","5m"]){const s=sigs[tf];const d=document.createElement("div");d.className="engine";if(!s){d.innerHTML="<b>"+tf+"</b> · No signal";}else{const bar=Math.min(100,s.quality);d.innerHTML=`<div class="row"><div><b>${tf}</b> · ${s.sig.coin} ${s.sig.direction} · ${s.sig.leader}</div><div>Q ${s.quality} · ${(s.book.spread*100).toFixed(1)}¢ · ${s.aligned?"ALIGNED":"PARTIAL"}</div></div><div class="scorebar"><span style="width:${bar}%"></span></div><div class="small">Gap ${pct(s.sig.gap)} · Catch ${(s.sig.catchup*100).toFixed(0)}%</div>`;}el.appendChild(d);}}
+function renderHero(b){
+  if(!b){
+    $("headline").textContent="SCANNING...";
+    $("explanation").textContent="Lag found → waiting for leader ≥ 85¢";
+    $("leader").textContent="—";$("follower").textContent="—";$("gap").textContent="—";$("leaderPrice").textContent="—";
+    $("selectedTf").textContent="—";$("selectedScore").textContent="—";$("selectedSpread").textContent="—";
+    $("gateStatus").textContent="LOCKED";$("alignmentStatus").textContent="—";$("setups").textContent="0";
+    return;
+  }
+  const{tf,sig,book,quality,leaderMid}=b;
+  $("headline").textContent=tf+" "+sig.coin+" "+sig.direction;
+  $("explanation").textContent="Leader "+sig.leader+" at "+cents(leaderMid)+" · gap "+pct(sig.gap)+" · Q "+quality;
+  $("leader").textContent=sig.leader;
+  $("follower").textContent=sig.coin;
+  $("gap").textContent=pct(sig.gap);
+  $("leaderPrice").textContent=cents(leaderMid);
+  $("selectedTf").textContent=tf;
+  $("selectedScore").textContent=quality;
+  $("selectedSpread").textContent=(book.spread*100).toFixed(1)+"¢";
+  $("gateStatus").textContent="OPEN";
+  $("alignmentStatus").textContent=higherTfAligned(tf,sig.direction)?"ALIGNED":"PARTIAL";
+  $("setups").textContent=Object.values(S.lastSignals).filter(Boolean).length;
+}
+function renderSignals(sigs){
+  const el=$("signalRows");
+  el.innerHTML="";
+  for(const tf of["1h","15m","5m"]){
+    const s=sigs[tf];
+    const d=document.createElement("div");
+    d.className="engine";
+    if(!s){
+      d.innerHTML="<b>"+tf+"</b> · No signal";
+    }else{
+      const bar=Math.min(100,s.quality);
+      const leaderTxt=s.leaderMid!=null?"Leader "+cents(s.leaderMid):"Leader —";
+      d.innerHTML=`<div class="row"><div><b>${tf}</b> · ${s.sig.coin} ${s.sig.direction} · ${s.sig.leader}</div><div>Q ${s.quality} · ${(s.book.spread*100).toFixed(1)}¢ · ${leaderTxt}</div></div><div class="scorebar"><span style="width:${bar}%"></span></div><div class="small">Gap ${pct(s.sig.gap)} · Catch ${(s.sig.catchup*100).toFixed(0)}% · ${s.aligned?"ALIGNED":"PARTIAL"}</div>`;
+    }
+    el.appendChild(d);
+  }
+}
 function renderMarkets(){const tb=$("marketRows");tb.innerHTML="";const keys=Object.keys(S.markets).sort();if(!keys.length){tb.innerHTML="<tr><td colspan='9'>No markets</td></tr>";return;}for(const key of keys){const[tf,coin]=key.split("|");const m=S.markets[key];const up=bookState(key,"UP"),dn=bookState(key,"DOWN");const tr=document.createElement("tr");tr.innerHTML=`<td>${tf}</td><td>${coin}</td><td>${esc((m.slug||m.question||"").slice(0,26))}</td><td>${up?cents(up.bestBid):"—"}</td><td>${up?cents(up.bestAsk):"—"}</td><td>${up?cents(mid(up.book)):"—"}</td><td>${dn?cents(dn.bestBid):"—"}</td><td>${dn?cents(dn.bestAsk):"—"}</td><td>${dn?cents(mid(dn.book)):"—"}</td>`;tb.appendChild(tr);}$("marketError").textContent=S.marketError||S.bookError||"";}
 function renderTrades(){const open=openPositions();$("openCount").textContent=open.length;$("openCount2").textContent=open.length;$("closedCount").textContent=S.closed.length;let wins=0,pnl=0,exp=0;for(const t of S.closed){pnl+=t.pnl||0;if(t.pnl>0)wins++;}for(const t of open){exp+=C.stake;if(t.pnl)pnl+=t.pnl;}$("winRate").textContent=S.closed.length?((wins/S.closed.length)*100).toFixed(1)+"%":"—";$("netPnl").textContent=cash(pnl);$("exposure").textContent=cash(exp);const tb=$("tradeRows");tb.innerHTML="";for(const t of open){const tr=document.createElement("tr");tr.innerHTML=`<td>${t.tf}</td><td>${t.coin}</td><td>${t.direction}</td><td>${cents(t.entry)}</td><td>${cents(t.current)}</td><td class="${t.pnl>=0?"green":"red"}">${cash(t.pnl||0)}</td><td>OPEN</td>`;tb.appendChild(tr);}if(!open.length)tb.innerHTML="<tr><td colspan='7'>No open</td></tr>";const h=$("historyRows");h.innerHTML="";for(const t of S.closed.slice(0,40)){const tr=document.createElement("tr");tr.innerHTML=`<td>${new Date(t.exitTime).toLocaleTimeString()}</td><td>${t.tf}</td><td>${t.coin}</td><td>${t.direction}</td><td>${cents(t.entry)}</td><td>${cents(t.exit)}</td><td class="${t.pnl>=0?"green":"red"}">${cash(t.pnl)}</td><td>${t.exitReason}</td>`;h.appendChild(tr);}}
 function renderAudit(){$("auditCandidates").textContent=AUDIT.candidates;$("auditRejected").textContent=AUDIT.rejected;$("auditBest").textContent=S.bestSetup?S.bestSetup.tf+" "+S.bestSetup.sig.coin:"—";$("auditQuality").textContent=S.bestSetup?S.bestSetup.quality:"—";const tb=$("auditRows");tb.innerHTML="";for(const tf of["5m","15m","1h"]){const a=AUDIT.timeframe[tf];const wr=a.trades?((a.wins/a.trades)*100).toFixed(1)+"%":"—";const avg=a.trades?cash(a.pnl/a.trades):"—";const tr=document.createElement("tr");tr.innerHTML=`<td>${tf}</td><td>${a.trades}</td><td>${wr}</td><td>${cash(a.pnl)}</td><td>${avg}</td>`;tb.appendChild(tr);}const reasons=Object.entries(AUDIT.reasons).sort((a,b)=>b[1]-a[1]).slice(0,12);$("auditReasons").innerHTML=reasons.length?reasons.map(([r,c])=>`<div>${esc(r)} · ${c}</div>`).join(""):"None.";}
@@ -397,7 +489,7 @@ function init(){
   $("popupClose").onclick=()=>$("tradePopup").style.display="none";
   $("toggleSound").onclick=()=>{S.soundEnabled=!S.soundEnabled;$("toggleSound").textContent="SOUND "+(S.soundEnabled?"ON":"OFF");};
   $("enableAlerts").onclick=async()=>{if(!("Notification" in window))return;const p=await Notification.requestPermission();S.notificationsEnabled=p==="granted";$("alertStatus").textContent=S.notificationsEnabled?"Alerts on":"Denied";};
-  log("EyeTrade V74 started · Price feed priority");
+  log("EyeTrade V75 started · Leader ≥ 85¢ required");
   renderTrades();
   renderAudit();
 }
