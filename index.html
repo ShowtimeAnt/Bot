@@ -4,19 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#07070f">
-<title>EyeTrade V75 · Leader 85¢ Gate</title>
+<title>EyeTrade V76 · Best Practical</title>
 <style>
-:root{
-  --bg:#07070f;--panel:#12121f;--panel2:#1a152e;
-  --line:#5a4580;--txt:#faf7ff;--muted:#c4b5d8;
-  --purple:#d8b4fe;--pink:#ff7ad9;--green:#4ade80;
-  --red:#f87171;--gold:#fde047;
-}
+:root{--bg:#07070f;--panel:#12121f;--panel2:#1a152e;--line:#5a4580;--txt:#faf7ff;--muted:#c4b5d8;--purple:#d8b4fe;--pink:#ff7ad9;--green:#4ade80;--red:#f87171;--gold:#fde047}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,Arial;min-height:100vh}
 header{padding:18px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#140f22,#07070f);position:sticky;top:0;z-index:20;box-shadow:0 6px 40px rgba(0,0,0,.5)}
-.wrap,main{max-width:1240px;margin:0 auto}
-main{padding:18px}
+.wrap,main{max-width:1240px;margin:0 auto}main{padding:18px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{font-size:28px;font-weight:950;letter-spacing:1px;background:linear-gradient(90deg,#d8b4fe,#ff7ad9);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .sub{font-size:11px;color:var(--muted);letter-spacing:1.2px;margin-top:3px}
@@ -55,7 +49,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-s
 <div class="wrap row">
 <div>
 <div class="brand">EYETRADE</div>
-<div class="sub">V75 · LEADER 85¢ GATE · SAME DIRECTION ONLY</div>
+<div class="sub">V76 · BEST PRACTICAL · LEADER ≥ 72¢</div>
 </div>
 <div class="row">
 <span class="pill green">PAPER MODE</span>
@@ -75,9 +69,9 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-s
 </div>
 
 <section class="panel hero">
-<div class="sub">LAG IDENTIFIED → WAIT FOR LEADER ≥ 85¢ → ENTER FOLLOWER</div>
+<div class="sub">LAG DETECTED → LEADER ≥ 72¢ → ENTER FOLLOWER</div>
 <div class="signal" id="headline">CONNECTING...</div>
-<div class="small" id="explanation">Waiting for live prices and leader confirmation.</div>
+<div class="small" id="explanation">Waiting for live prices...</div>
 <div class="grid" style="margin-top:18px">
 <div class="stat"><label>LEADER</label><b id="leader">—</b></div>
 <div class="stat"><label>FOLLOWER</label><b id="follower">—</b></div>
@@ -91,10 +85,10 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-s
 <div class="stat"><label>GATE</label><b id="gateStatus">LOCKED</b></div>
 </div>
 <div class="grid" style="margin-top:12px">
-<div class="stat"><label>DYN Q</label><b id="dynQuality">58</b></div>
+<div class="stat"><label>DYN Q</label><b id="dynQuality">56</b></div>
 <div class="stat"><label>OPEN</label><b id="openCount">0</b></div>
 <div class="stat"><label>ALIGN</label><b id="alignmentStatus">—</b></div>
-<div class="stat"><label>SETUP</label><b id="setups">0</b></div>
+<div class="stat"><label>SETUPS</label><b id="setups">0</b></div>
 </div>
 </section>
 
@@ -102,19 +96,18 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-s
 <h2>CONNECTIONS</h2>
 <div class="grid">
 <div class="stat"><label>COIN FEED</label><b id="coinStatus">—</b><div class="small" id="coinDetail">Coinbase</div></div>
-<div class="stat"><label>MARKETS</label><b id="marketCount">0</b><div class="small" id="marketDetail">—</div></div>
-<div class="stat"><label>BOOKS</label><b id="bookCount">0</b><div class="small" id="bookDetail">—</div></div>
+<div class="stat"><label>MARKETS</label><b id="marketCount">0</b><div class="small">—</div></div>
+<div class="stat"><label>BOOKS</label><b id="bookCount">0</b><div class="small">—</div></div>
 <div class="stat"><label>OPEN</label><b id="openCount2">0</b><div class="small">Paper</div></div>
 </div>
 </section>
 
 <section class="panel">
 <div class="row"><h2>MARKETS & BOOKS</h2><button id="refresh">FORCE REFRESH</button></div>
-<div class="small" style="margin:10px 0">Live bid / ask / mid</div>
 <div class="scroll">
 <table>
 <thead><tr><th>TF</th><th>COIN</th><th>MARKET</th><th>UP BID</th><th>UP ASK</th><th>UP MID</th><th>DN BID</th><th>DN ASK</th><th>DN MID</th></tr></thead>
-<tbody id="marketRows"><tr><td colspan="9">Loading markets...</td></tr></tbody>
+<tbody id="marketRows"><tr><td colspan="9">Loading...</td></tr></tbody>
 </table>
 </div>
 <div class="small" id="marketError" style="margin-top:12px;color:#f87171"></div>
@@ -128,13 +121,11 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-s
 <button id="toggleSound">SOUND OFF</button>
 </div>
 </div>
-<div class="small" id="alertStatus">Popups on.</div>
-<div id="notificationHistory" class="log" style="margin-top:12px;max-height:150px">No alerts yet.</div>
+<div id="notificationHistory" class="log" style="margin-top:12px;max-height:140px">No alerts yet.</div>
 </section>
 
 <section class="panel">
 <h2>SIGNALS</h2>
-<div class="small">Follower only enters after leader ≥ 85¢ (same direction).</div>
 <div id="signalRows"></div>
 </section>
 
@@ -172,15 +163,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-s
 <div class="stat"><label>BEST</label><b id="auditBest">—</b></div>
 <div class="stat"><label>BEST Q</label><b id="auditQuality">—</b></div>
 </div>
-<h2 style="margin-top:18px">TF BREAKDOWN</h2>
-<div class="scroll">
-<table>
-<thead><tr><th>TF</th><th>TRADES</th><th>WIN %</th><th>NET</th><th>AVG</th></tr></thead>
-<tbody id="auditRows"></tbody>
-</table>
-</div>
-<h2 style="margin-top:18px">REJECTIONS</h2>
-<div id="auditReasons" class="log">None.</div>
+<div id="auditReasons" class="log" style="margin-top:16px">None.</div>
 </section>
 
 <section class="panel">
@@ -190,7 +173,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-s
 <div class="log" id="log" style="margin-top:12px"></div>
 </details>
 </section>
-<footer>EYETRADE V75 · LEADER ≥ 85¢ GATE · PAPER ONLY</footer>
+<footer>EYETRADE V76 · BEST PRACTICAL · PAPER ONLY</footer>
 </main>
 
 <div id="tradePopup" style="position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.8);backdrop-filter:blur(8px)">
@@ -212,20 +195,20 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-s
 const COINS=["BTC","ETH","SOL","ZEC"];
 const LEADERS=["BTC","ETH","SOL"];
 const TF={
-  "5m":{ms:300000,windows:[2000,4000,7000,12000],impulse:[.004,.008,.013,.020],gap:.008,confirm:3,wait:1400,entryCutoff:4.5},
-  "15m":{ms:900000,windows:[5000,15000,30000,60000],impulse:[.009,.016,.023,.032],gap:.012,confirm:4,wait:1600,minAge:60000,entryCutoff:14},
-  "1h":{ms:3600000,windows:[60000,300000,900000,3600000],impulse:[.022,.045,.070,.110],gap:.022,confirm:5,wait:2200,persist:12000,entryCutoff:60}
+  "5m":{ms:300000,windows:[2000,4000,7000,12000],impulse:[.0035,.007,.012,.018],gap:.0065,confirm:2,wait:1200},
+  "15m":{ms:900000,windows:[5000,15000,30000,60000],impulse:[.008,.014,.020,.028],gap:.010,confirm:3,wait:1400},
+  "1h":{ms:3600000,windows:[60000,300000,900000,3600000],impulse:[.018,.038,.060,.095],gap:.018,confirm:4,wait:1800}
 };
 const C={
-  storage:"eyetrade_v75",
-  priceAge:5000,bookAge:5000,snapshotAge:15000,quoteAge:5000,
-  marketRefresh:40000,bookRefresh:1500,scan:350,
-  stake:10,target:0.16,hardStopFloor:0.45,stopDistance:0.10,
-  maxOpen:3,maxSpread:0.025,minPrice:0.58,maxPrice:0.80,
-  baseMinQuality:58,minLeaderStrength:70,maxCatchup:0.90,
+  storage:"eyetrade_v76",
+  priceAge:6000,bookAge:6000,snapshotAge:18000,quoteAge:6000,
+  marketRefresh:35000,bookRefresh:1200,scan:320,
+  stake:10,target:0.15,hardStopFloor:0.42,stopDistance:0.11,
+  maxOpen:3,maxSpread:0.028,minPrice:0.55,maxPrice:0.82,
+  baseMinQuality:56,minLeaderStrength:65,maxCatchup:0.92,
   dynLookback:6,dynRaise:2,dynLower:2,
-  lossCooldownMs:8*60*1000,maxConsecutiveLosses:5,
-  leaderMinPrice:0.85   // NEW: leader must be ≥ 85¢
+  lossCooldownMs:6*60*1000,maxConsecutiveLosses:6,
+  leaderMinPrice:0.72   // relaxed from 0.85
 };
 const $=id=>document.getElementById(id);
 const now=()=>Date.now();
@@ -241,20 +224,20 @@ const S={
   marketError:"",bookError:"",feedError:"",lastCoinMessage:0,
   consecutiveLosses:0,cooldownUntil:0,currentDynQuality:C.baseMinQuality,
   soundEnabled:false,notificationsEnabled:false,lastSignals:{},bestSetup:null,
-  feedReconnects:0
+  feedReconnects:0,forceFeed:false
 };
 for(const tf of Object.keys(TF))S.locks[tf]={window:null,lock:null};
 const AUDIT={candidates:0,rejected:0,reasons:{},recent:[],timeframe:{"5m":{trades:0,wins:0,losses:0,pnl:0},"15m":{trades:0,wins:0,losses:0,pnl:0},"1h":{trades:0,wins:0,losses:0,pnl:0}}};
 
-function log(m){S.logs.unshift(new Date().toLocaleTimeString()+" · "+m);S.logs=S.logs.slice(0,80);$("log").innerHTML=S.logs.slice(0,40).map(x=>`<div>${esc(x)}</div>`).join("");}
+function log(m){S.logs.unshift(new Date().toLocaleTimeString()+" · "+m);S.logs=S.logs.slice(0,100);$("log").innerHTML=S.logs.slice(0,50).map(x=>`<div>${esc(x)}</div>`).join("");}
 function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function setPill(id,t,ok){$(id).textContent=t;$(id).className="pill "+(ok===true?"green":ok===false?"red":"");}
 function latest(c){return S.prices[c].at(-1)||null;}
 function fresh(c){const p=latest(c);return!!p&&now()-p.t<C.priceAge;}
 function addPrice(c,p,t=now()){if(!COINS.includes(c)||!Number.isFinite(p)||p<=0)return;const a=S.prices[c];if(a.length&&t<=a[a.length-1].t)return;a.push({p,t});const cut=now()-3600000;while(a.length&&a[0].t<cut)a.shift();S.lastCoinMessage=now();}
 function sampleAt(c,t){const a=S.prices[c];for(let i=a.length-1;i>=0;i--)if(a[i].t<=t)return a[i];return null;}
-function moveAt(c,ms,end){const a=sampleAt(c,end),b=sampleAt(c,end-ms);if(!a||!b||!b.p)return null;const tol=Math.max(2000,ms*.55);if(end-a.t>tol||end-ms-b.t>tol)return null;return(a.p/b.p-1)*100;}
-async function getJSON(url,to=9000){const c=new AbortController();const t=setTimeout(()=>c.abort(),to);try{const r=await fetch(url,{cache:"no-store",signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json();}finally{clearTimeout(t);}}
+function moveAt(c,ms,end){const a=sampleAt(c,end),b=sampleAt(c,end-ms);if(!a||!b||!b.p)return null;const tol=Math.max(2500,ms*.6);if(end-a.t>tol||end-ms-b.t>tol)return null;return(a.p/b.p-1)*100;}
+async function getJSON(url,to=10000){const c=new AbortController();const t=setTimeout(()=>c.abort(),to);try{const r=await fetch(url,{cache:"no-store",signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json();}finally{clearTimeout(t);}}
 
 function marketText(m){return[m.slug,m.question,m.title,m.description,m.groupItemTitle,m.eventSlug,m.event_title,m.eventTitle].filter(Boolean).join(" ").toLowerCase();}
 function coinMatch(m,c){const s=marketText(m);const w={BTC:["btc","bitcoin"],ETH:["eth","ethereum"],SOL:["sol","solana"],ZEC:["zec","zcash"]};return w[c].some(x=>new RegExp("(^|[^a-z])"+x+"([^a-z]|$)","i").test(s));}
@@ -266,7 +249,8 @@ function activeMarket(m){if(m.active===false||m.closed===true||m.archived===true
 function normalizeMarket(m){const tok=outcomeTokens(m);if(!tok)return null;return{UP:tok.UP,DOWN:tok.DOWN,id:String(m.conditionId||m.id||m.slug||tok.UP),end:Date.parse(m.endDate||m.end_date||"")||null,slug:m.slug||"",question:m.question||m.title||""};}
 
 function connectFeed(){
-  if(S.coinWS && (S.coinWS.readyState===0 || S.coinWS.readyState===1)) return;
+  if(S.coinWS && (S.coinWS.readyState===0 || S.coinWS.readyState===1) && !S.forceFeed) return;
+  S.forceFeed=false;
   try{S.coinWS?.close();}catch{}
   const ws=new WebSocket("wss://ws-feed.exchange.coinbase.com");
   S.coinWS=ws;
@@ -274,8 +258,9 @@ function connectFeed(){
   ws.onopen=()=>{
     ws.send(JSON.stringify({type:"subscribe",product_ids:COINS.map(c=>c+"-USD"),channels:["ticker"]}));
     setPill("feedState","COINBASE LIVE",true);
-    log("Coinbase connected (attempt "+S.feedReconnects+")");
+    log("Coinbase live (reconnect #"+S.feedReconnects+")");
     S.feedError="";
+    S.lastCoinMessage=now();
   };
   ws.onmessage=e=>{
     try{
@@ -290,28 +275,28 @@ function connectFeed(){
   ws.onerror=()=>{S.feedError="WS error";setPill("feedState","FEED ERROR",false);};
   ws.onclose=()=>{
     setPill("feedState","RECONNECTING",false);
-    log("Coinbase closed, reconnecting...");
-    setTimeout(connectFeed,2000);
+    log("Coinbase closed → reconnecting");
+    setTimeout(connectFeed,1500);
   };
 }
 
 function currentCycle(tf){return Math.floor(now()/TF[tf].ms)*TF[tf].ms;}
-function slugCandidates(coin,tf){const l=coin.toLowerCase(),c=currentCycle(tf),v=[];for(let o=-3;o<=2;o++){const s=Math.floor((c+o*TF[tf].ms)/1000);v.push(l+"-updown-"+tf+"-"+s,l+"-up-or-down-"+tf+"-"+s);}return[...new Set(v)];}
-async function discoverMarkets(){if(S.discovering)return;S.discovering=true;setPill("marketState","SEARCHING",null);try{const jobs=[];for(const c of COINS)for(const tf of Object.keys(TF))for(const s of slugCandidates(c,tf))jobs.push({c,tf,s});const found=[];let i=0;async function w(){while(i<jobs.length){const j=jobs[i++];try{const d=await getJSON("https://gamma-api.polymarket.com/markets/slug/"+encodeURIComponent(j.s),7000);if(d&&!Array.isArray(d))found.push(d);}catch{}}}await Promise.all(Array.from({length:5},w));const next={};for(const tf of Object.keys(TF))for(const coin of COINS){const m=found.find(x=>activeMarket(x)&&coinMatch(x,coin)&&tfMatch(x,tf)&&outcomeTokens(x));if(!m)continue;const rec=normalizeMarket(m);if(rec)next[tf+"|"+coin]=rec;}S.markets=next;const n=Object.keys(next).length;$("marketCount").textContent=n;setPill("marketState","MARKETS: "+n,n>0);log("Markets: "+n);updateClobSubscriptions();}catch(e){S.marketError=e.message;setPill("marketState","ERROR",false);}finally{S.discovering=false;renderMarkets();refreshBooks();}}
+function slugCandidates(coin,tf){const l=coin.toLowerCase(),c=currentCycle(tf),v=[];for(let o=-4;o<=3;o++){const s=Math.floor((c+o*TF[tf].ms)/1000);v.push(l+"-updown-"+tf+"-"+s,l+"-up-or-down-"+tf+"-"+s);}return[...new Set(v)];}
+async function discoverMarkets(){if(S.discovering)return;S.discovering=true;setPill("marketState","SEARCHING",null);try{const jobs=[];for(const c of COINS)for(const tf of Object.keys(TF))for(const s of slugCandidates(c,tf))jobs.push({c,tf,s});const found=[];let i=0;async function w(){while(i<jobs.length){const j=jobs[i++];try{const d=await getJSON("https://gamma-api.polymarket.com/markets/slug/"+encodeURIComponent(j.s),8000);if(d&&!Array.isArray(d))found.push(d);}catch{}}}await Promise.all(Array.from({length:6},w));const next={};for(const tf of Object.keys(TF))for(const coin of COINS){const m=found.find(x=>activeMarket(x)&&coinMatch(x,coin)&&tfMatch(x,tf)&&outcomeTokens(x));if(!m)continue;const rec=normalizeMarket(m);if(rec)next[tf+"|"+coin]=rec;}S.markets=next;const n=Object.keys(next).length;$("marketCount").textContent=n;setPill("marketState","MARKETS: "+n,n>0);log("Markets found: "+n);updateClobSubscriptions();}catch(e){S.marketError=e.message;setPill("marketState","ERROR",false);}finally{S.discovering=false;renderMarkets();refreshBooks();}}
 
 function levels(b,side){const l=Array.isArray(b?.[side])?b[side]:[];return l.map(x=>({p:Number(x.price),s:Number(x.size)})).filter(x=>Number.isFinite(x.p)&&x.p>0&&x.p<1&&x.s>0).sort((a,b)=>side==="asks"?a.p-b.p:b.p-a.p);}
 function best(b,side){return levels(b,side)[0]?.p??null;}
 function mid(b){const bi=best(b,"bids"),as=best(b,"asks");return bi!=null&&as!=null?(bi+as)/2:null;}
 function bookState(k,d){const b=S.books[k+"|"+d];if(!b||!b.quoteTime||now()-b.quoteTime>C.quoteAge||!b.hasBid||!b.hasAsk)return null;return b;}
 function storeBook(token,book,src="REST"){for(const[k,m]of Object.entries(S.markets)){let d=m.UP===token?"UP":m.DOWN===token?"DOWN":null;if(!d)continue;const nb={bids:book.bids||[],asks:book.asks||[]};const hb=levels(nb,"bids").length>0,ha=levels(nb,"asks").length>0;if(!hb||!ha)return;const t=now();S.books[k+"|"+d]={book:nb,time:t,snapshotTime:t,quoteTime:t,bestBid:best(nb,"bids"),bestAsk:best(nb,"asks"),hasBid:hb,hasAsk:ha,source:src};return;}}
-async function getBook(t){return getJSON("https://clob.polymarket.com/book?token_id="+encodeURIComponent(t),8000);}
+async function getBook(t){return getJSON("https://clob.polymarket.com/book?token_id="+encodeURIComponent(t),9000);}
 function currentAssetIds(){const s=new Set();for(const m of Object.values(S.markets)){if(m.UP)s.add(m.UP);if(m.DOWN)s.add(m.DOWN);}return[...s];}
-function connectClob(){if(S.clobWS&&S.clobWS.readyState<2)return;clearTimeout(S.wsReconnectTimer);const ws=new WebSocket("wss://ws-subscriptions-clob.polymarket.com/ws/market");S.clobWS=ws;ws.onopen=()=>{S.clobConnected=true;const ids=currentAssetIds();if(ids.length)ws.send(JSON.stringify({assets_ids:ids,type:"market"}));setPill("wsState","CLOB LIVE",true);log("CLOB WS live");};ws.onmessage=e=>{if(e.data==="PONG")return;let p;try{p=JSON.parse(e.data);}catch{return;}const msgs=Array.isArray(p)?p:[p];for(const m of msgs){if(!m)continue;const typ=(m.event_type||m.type||"").toLowerCase();if(typ==="book"||(m.bids&&m.asks)){const t=String(m.asset_id||"");if(t)storeBook(t,m,"WS");}}};ws.onclose=()=>{setPill("wsState","RECONNECTING",false);S.wsReconnectTimer=setTimeout(connectClob,3500);};}
+function connectClob(){if(S.clobWS&&S.clobWS.readyState<2)return;clearTimeout(S.wsReconnectTimer);const ws=new WebSocket("wss://ws-subscriptions-clob.polymarket.com/ws/market");S.clobWS=ws;ws.onopen=()=>{S.clobConnected=true;const ids=currentAssetIds();if(ids.length)ws.send(JSON.stringify({assets_ids:ids,type:"market"}));setPill("wsState","CLOB LIVE",true);log("CLOB WS live");};ws.onmessage=e=>{if(e.data==="PONG")return;let p;try{p=JSON.parse(e.data);}catch{return;}const msgs=Array.isArray(p)?p:[p];for(const m of msgs){if(!m)continue;const typ=(m.event_type||m.type||"").toLowerCase();if(typ==="book"||(m.bids&&m.asks)){const t=String(m.asset_id||"");if(t)storeBook(t,m,"WS");}}};ws.onclose=()=>{setPill("wsState","RECONNECTING",false);S.wsReconnectTimer=setTimeout(connectClob,3000);};}
 function updateClobSubscriptions(){const ws=S.clobWS;if(!ws||ws.readyState!==1)return;const want=currentAssetIds();const add=want.filter(id=>!S.clobSubscribed.has(id));if(add.length){ws.send(JSON.stringify({operation:"subscribe",assets_ids:add}));add.forEach(id=>S.clobSubscribed.add(id));}}
-async function refreshBooks(){if(S.loadingBooks)return;S.loadingBooks=true;const jobs=[];for(const[k,m]of Object.entries(S.markets))for(const d of["UP","DOWN"]){const c=S.books[k+"|"+d];if(c&&c.snapshotTime&&now()-c.snapshotTime<C.snapshotAge)continue;jobs.push({k,d,token:m[d]});}let i=0;async function w(){while(i<jobs.length){const j=jobs[i++];try{const b=await getBook(j.token);storeBook(j.token,b,"REST");}catch{}}}await Promise.all(Array.from({length:Math.min(6,jobs.length)},w));const valid=Object.keys(S.books).filter(k=>{const b=S.books[k];return b&&now()-b.quoteTime<C.quoteAge&&b.hasBid&&b.hasAsk;}).length;$("bookCount").textContent=valid;setPill("bookState","BOOKS: "+valid,valid>0);S.loadingBooks=false;renderMarkets();}
+async function refreshBooks(){if(S.loadingBooks)return;S.loadingBooks=true;const jobs=[];for(const[k,m]of Object.entries(S.markets))for(const d of["UP","DOWN"]){const c=S.books[k+"|"+d];if(c&&c.snapshotTime&&now()-c.snapshotTime<C.snapshotAge)continue;jobs.push({k,d,token:m[d]});}let i=0;async function w(){while(i<jobs.length){const j=jobs[i++];try{const b=await getBook(j.token);storeBook(j.token,b,"REST");}catch{}}}await Promise.all(Array.from({length:Math.min(8,jobs.length)},w));const valid=Object.keys(S.books).filter(k=>{const b=S.books[k];return b&&now()-b.quoteTime<C.quoteAge&&b.hasBid&&b.hasAsk;}).length;$("bookCount").textContent=valid;setPill("bookState","BOOKS: "+valid,valid>0);S.loadingBooks=false;renderMarkets();}
 
-function profile(coin,e,end){if(!LEADERS.includes(coin)||!fresh(coin))return null;const vals=e.windows.map(ms=>moveAt(coin,ms,end));const valid=vals.map((v,i)=>({v,i})).filter(x=>x.v!=null);if(valid.length<2)return null;const signs=valid.map(x=>Math.sign(x.v));if(signs.some(x=>x!==signs[0])||signs[0]===0)return null;const strong=valid.filter(x=>Math.abs(x.v)>=e.impulse[x.i]);if(strong.length<2)return null;const w=[1.6,1.35,1.15,1];const score=strong.reduce((s,x)=>s+Math.abs(x.v)*w[x.i],0)/strong.reduce((s,x)=>s+w[x.i],0);return{coin,direction:signs[0]>0?"UP":"DOWN",sign:signs[0],score,time:end};}
-function findLeader(e){const avail=LEADERS.map(latest).filter(Boolean);if(avail.length<2)return null;const end=Math.min(...avail.map(p=>p.t));const pros=LEADERS.map(c=>profile(c,e,end)).filter(Boolean).sort((a,b)=>b.score-a.score);if(!pros.length)return null;if(pros[1]&&pros[0].score-pros[1].score<pros[1].score*.12)return null;return pros[0];}
+function profile(coin,e,end){if(!LEADERS.includes(coin)||!fresh(coin))return null;const vals=e.windows.map(ms=>moveAt(coin,ms,end));const valid=vals.map((v,i)=>({v,i})).filter(x=>x.v!=null);if(valid.length<2)return null;const signs=valid.map(x=>Math.sign(x.v));if(signs.some(x=>x!==signs[0])||signs[0]===0)return null;const strong=valid.filter(x=>Math.abs(x.v)>=e.impulse[x.i]);if(strong.length<1)return null;const w=[1.6,1.35,1.15,1];const score=strong.reduce((s,x)=>s+Math.abs(x.v)*w[x.i],0)/strong.reduce((s,x)=>s+w[x.i],0);return{coin,direction:signs[0]>0?"UP":"DOWN",sign:signs[0],score,time:end};}
+function findLeader(e){const avail=LEADERS.map(latest).filter(Boolean);if(avail.length<2)return null;const end=Math.min(...avail.map(p=>p.t));const pros=LEADERS.map(c=>profile(c,e,end)).filter(Boolean).sort((a,b)=>b.score-a.score);if(!pros.length)return null;if(pros[1]&&pros[0].score-pros[1].score<pros[1].score*.10)return null;return pros[0];}
 function lagTest(leader,coin,e){
   if(coin===leader.coin||!fresh(coin))return null;
   const valid=[];
@@ -320,10 +305,9 @@ function lagTest(leader,coin,e){
     const lm=moveAt(leader.coin,ms,leader.time);
     const fm=moveAt(coin,ms,leader.time);
     if(lm==null||fm==null||lm*leader.sign<=0)continue;
-    // STRICT same-direction: follower must be moving the same way (not flat or opposite)
-    if(fm*leader.sign<=0)continue;
+    if(fm*leader.sign<=0.0005)continue; // must be same direction (not flat)
     const gap=(lm-fm)*leader.sign;
-    if(gap>=e.gap*[.4,.6,.8,1.0][i])valid.push({gap,ms,lm,fm});
+    if(gap>=e.gap*[.35,.55,.75,.95][i])valid.push({gap,ms,lm,fm});
   }
   if(!valid.length)return null;
   valid.sort((a,b)=>b.gap-a.gap);
@@ -334,10 +318,10 @@ function lagTest(leader,coin,e){
 }
 function signalFor(tf,e){const leader=findLeader(e);if(!leader)return null;const cands=COINS.filter(c=>c!==leader.coin).map(c=>lagTest(leader,c,e)).filter(Boolean).sort((a,b)=>b.gap-a.gap);return cands[0]||null;}
 
-function updateDynamicQuality(){const recent=S.closed.slice(0,C.dynLookback);if(recent.length<3){S.currentDynQuality=C.baseMinQuality;return;}const wins=recent.filter(t=>t.pnl>0).length;const wr=wins/recent.length;const avg=recent.reduce((s,t)=>s+(t.pnl||0),0)/recent.length;let q=C.baseMinQuality;if(wr<0.35||avg<-1.5)q+=C.dynRaise;else if(wr>0.65&&avg>1.5)q=Math.max(55,C.baseMinQuality-C.dynLower);S.currentDynQuality=Math.min(84,Math.max(55,q));}
+function updateDynamicQuality(){const recent=S.closed.slice(0,C.dynLookback);if(recent.length<3){S.currentDynQuality=C.baseMinQuality;return;}const wins=recent.filter(t=>t.pnl>0).length;const wr=wins/recent.length;const avg=recent.reduce((s,t)=>s+(t.pnl||0),0)/recent.length;let q=C.baseMinQuality;if(wr<0.32||avg<-1.8)q+=C.dynRaise;else if(wr>0.68&&avg>1.8)q=Math.max(52,C.baseMinQuality-C.dynLower);S.currentDynQuality=Math.min(82,Math.max(52,q));}
 
 function bookQuality(key,dir){const b=bookState(key,dir);if(!b)return null;const bid=b.bestBid,ask=b.bestAsk;if(bid==null||ask==null||ask<=bid)return null;const spread=ask-bid;if(spread>C.maxSpread)return null;const mid=(bid+ask)/2;if(mid<C.minPrice||mid>C.maxPrice)return null;return{bid,ask,mid,spread};}
-function computeQuality(sig,book){let s=44;s+=Math.min(26,sig.leaderData.score*140);s+=Math.min(20,sig.gap*700);s+=Math.min(14,(1-sig.catchup)*12);if(book.spread<=0.014)s+=9;if(book.mid>=0.62&&book.mid<=0.76)s+=7;return Math.min(96,Math.round(s));}
+function computeQuality(sig,book){let s=40;s+=Math.min(28,sig.leaderData.score*150);s+=Math.min(22,sig.gap*650);s+=Math.min(12,(1-sig.catchup)*14);if(book.spread<=0.016)s+=8;if(book.mid>=0.60&&book.mid<=0.78)s+=6;return Math.min(96,Math.round(s));}
 function higherTfAligned(tf,dir){if(tf==="1h")return true;if(tf==="15m"){const s=S.lastSignals["1h"];return s&&s.direction===dir;}const s15=S.lastSignals["15m"],s1h=S.lastSignals["1h"];return(s15&&s15.direction===dir)||(s1h&&s1h.direction===dir);}
 
 function openPositions(){return S.trades.filter(t=>t.status==="OPEN");}
@@ -354,9 +338,9 @@ function tryEnter(tf,sig,book,quality,leaderMid){
     id:"T"+now()+Math.random().toString(36).slice(2,5),
     key,tf,coin:sig.coin,direction:sig.direction,entry,stake:C.stake,status:"OPEN",
     openTime:now(),quality,leader:sig.leader,gap:sig.gap,catchup:sig.catchup,
-    target:Math.min(0.88,entry+C.target),
+    target:Math.min(0.89,entry+C.target),
     stop:Math.max(C.hardStopFloor,entry-C.stopDistance),
-    reason:"Leader "+sig.leader+" ≥85¢ ("+cents(leaderMid)+") · lag "+pct(sig.gap)
+    reason:"Leader "+sig.leader+" ≥72¢ ("+cents(leaderMid)+") · lag "+pct(sig.gap)
   };
   S.trades.unshift(trade);
   S.locks[tf]={window:cycle,lock:true};
@@ -364,7 +348,7 @@ function tryEnter(tf,sig,book,quality,leaderMid){
   log("OPEN "+tf+" "+sig.coin+" "+sig.direction+" @ "+cents(entry)+" (Leader "+cents(leaderMid)+")");
   saveState();
 }
-function manageOpenTrades(){for(const t of openPositions()){const b=bookState(t.key,t.direction);if(!b)continue;const bid=b.bestBid;if(bid==null)continue;t.current=bid;t.pnl=(bid-t.entry)*(C.stake/t.entry);let reason=null;if(bid>=t.target)reason="TARGET";else if(bid<=t.stop)reason="STOP";else if(now()-t.openTime>TF[t.tf].ms*0.75)reason="TIME";if(reason){t.status="CLOSED";t.exit=bid;t.exitTime=now();t.exitReason=reason;t.pnl=(t.exit-t.entry)*(C.stake/t.entry);S.closed.unshift(t);S.trades=S.trades.filter(x=>x.id!==t.id);if(t.pnl<=0){S.consecutiveLosses++;if(S.consecutiveLosses>=C.maxConsecutiveLosses)S.cooldownUntil=now()+C.lossCooldownMs;}else S.consecutiveLosses=0;const a=AUDIT.timeframe[t.tf];a.trades++;a.pnl+=t.pnl;if(t.pnl>0)a.wins++;else a.losses++;showPopup("CLOSE",t);log("CLOSE "+t.tf+" "+t.coin+" "+reason+" "+cash(t.pnl));saveState();}}}
+function manageOpenTrades(){for(const t of openPositions()){const b=bookState(t.key,t.direction);if(!b)continue;const bid=b.bestBid;if(bid==null)continue;t.current=bid;t.pnl=(bid-t.entry)*(C.stake/t.entry);let reason=null;if(bid>=t.target)reason="TARGET";else if(bid<=t.stop)reason="STOP";else if(now()-t.openTime>TF[t.tf].ms*0.8)reason="TIME";if(reason){t.status="CLOSED";t.exit=bid;t.exitTime=now();t.exitReason=reason;t.pnl=(t.exit-t.entry)*(C.stake/t.entry);S.closed.unshift(t);S.trades=S.trades.filter(x=>x.id!==t.id);if(t.pnl<=0){S.consecutiveLosses++;if(S.consecutiveLosses>=C.maxConsecutiveLosses)S.cooldownUntil=now()+C.lossCooldownMs;}else S.consecutiveLosses=0;const a=AUDIT.timeframe[t.tf];a.trades++;a.pnl+=t.pnl;if(t.pnl>0)a.wins++;else a.losses++;showPopup("CLOSE",t);log("CLOSE "+t.tf+" "+t.coin+" "+reason+" "+cash(t.pnl));saveState();}}}
 
 function scan(){
   updateDynamicQuality();
@@ -372,7 +356,7 @@ function scan(){
   const livePrices=COINS.filter(c=>fresh(c)).length;
   if(livePrices<2){
     $("headline").textContent="WAITING FOR PRICES";
-    $("explanation").textContent="Coinbase feed must be live ("+livePrices+"/4).";
+    $("explanation").textContent="Coinbase "+livePrices+"/4";
     return;
   }
   const signals={};let best=null;
@@ -386,12 +370,11 @@ function scan(){
     const followerBook=bookQuality(followerKey,sig.direction);
     if(!followerBook){reject("No follower book",tf,sig);continue;}
 
-    // NEW RULE: Leader must be ≥ 85¢ on the same direction side
     const leaderKey=tf+"|"+sig.leader;
     const leaderBook=bookQuality(leaderKey,sig.direction);
     if(!leaderBook){reject("No leader book",tf,sig);continue;}
     if(leaderBook.mid < C.leaderMinPrice){
-      reject("Leader <85¢ ("+cents(leaderBook.mid)+")",tf,sig);
+      reject("Leader <72¢ ("+cents(leaderBook.mid)+")",tf,sig);
       continue;
     }
 
@@ -415,12 +398,12 @@ function scan(){
   renderAudit();
   updateDiagnostics();
 }
-function reject(r,tf,sig){AUDIT.rejected++;AUDIT.reasons[r]=(AUDIT.reasons[r]||0)+1;AUDIT.recent.unshift(new Date().toLocaleTimeString()+" · "+tf+" "+(sig?.coin||"")+" · "+r);AUDIT.recent=AUDIT.recent.slice(0,40);}
+function reject(r,tf,sig){AUDIT.rejected++;AUDIT.reasons[r]=(AUDIT.reasons[r]||0)+1;AUDIT.recent.unshift(new Date().toLocaleTimeString()+" · "+tf+" "+(sig?.coin||"")+" · "+r);AUDIT.recent=AUDIT.recent.slice(0,50);}
 
 function renderHero(b){
   if(!b){
     $("headline").textContent="SCANNING...";
-    $("explanation").textContent="Lag found → waiting for leader ≥ 85¢";
+    $("explanation").textContent="Looking for lag + leader ≥ 72¢";
     $("leader").textContent="—";$("follower").textContent="—";$("gap").textContent="—";$("leaderPrice").textContent="—";
     $("selectedTf").textContent="—";$("selectedScore").textContent="—";$("selectedSpread").textContent="—";
     $("gateStatus").textContent="LOCKED";$("alignmentStatus").textContent="—";$("setups").textContent="0";
@@ -429,27 +412,17 @@ function renderHero(b){
   const{tf,sig,book,quality,leaderMid}=b;
   $("headline").textContent=tf+" "+sig.coin+" "+sig.direction;
   $("explanation").textContent="Leader "+sig.leader+" at "+cents(leaderMid)+" · gap "+pct(sig.gap)+" · Q "+quality;
-  $("leader").textContent=sig.leader;
-  $("follower").textContent=sig.coin;
-  $("gap").textContent=pct(sig.gap);
-  $("leaderPrice").textContent=cents(leaderMid);
-  $("selectedTf").textContent=tf;
-  $("selectedScore").textContent=quality;
-  $("selectedSpread").textContent=(book.spread*100).toFixed(1)+"¢";
-  $("gateStatus").textContent="OPEN";
-  $("alignmentStatus").textContent=higherTfAligned(tf,sig.direction)?"ALIGNED":"PARTIAL";
+  $("leader").textContent=sig.leader;$("follower").textContent=sig.coin;$("gap").textContent=pct(sig.gap);$("leaderPrice").textContent=cents(leaderMid);
+  $("selectedTf").textContent=tf;$("selectedScore").textContent=quality;$("selectedSpread").textContent=(book.spread*100).toFixed(1)+"¢";
+  $("gateStatus").textContent="OPEN";$("alignmentStatus").textContent=higherTfAligned(tf,sig.direction)?"ALIGNED":"PARTIAL";
   $("setups").textContent=Object.values(S.lastSignals).filter(Boolean).length;
 }
 function renderSignals(sigs){
-  const el=$("signalRows");
-  el.innerHTML="";
+  const el=$("signalRows");el.innerHTML="";
   for(const tf of["1h","15m","5m"]){
-    const s=sigs[tf];
-    const d=document.createElement("div");
-    d.className="engine";
-    if(!s){
-      d.innerHTML="<b>"+tf+"</b> · No signal";
-    }else{
+    const s=sigs[tf];const d=document.createElement("div");d.className="engine";
+    if(!s){d.innerHTML="<b>"+tf+"</b> · No signal";}
+    else{
       const bar=Math.min(100,s.quality);
       const leaderTxt=s.leaderMid!=null?"Leader "+cents(s.leaderMid):"Leader —";
       d.innerHTML=`<div class="row"><div><b>${tf}</b> · ${s.sig.coin} ${s.sig.direction} · ${s.sig.leader}</div><div>Q ${s.quality} · ${(s.book.spread*100).toFixed(1)}¢ · ${leaderTxt}</div></div><div class="scorebar"><span style="width:${bar}%"></span></div><div class="small">Gap ${pct(s.sig.gap)} · Catch ${(s.sig.catchup*100).toFixed(0)}% · ${s.aligned?"ALIGNED":"PARTIAL"}</div>`;
@@ -457,39 +430,40 @@ function renderSignals(sigs){
     el.appendChild(d);
   }
 }
-function renderMarkets(){const tb=$("marketRows");tb.innerHTML="";const keys=Object.keys(S.markets).sort();if(!keys.length){tb.innerHTML="<tr><td colspan='9'>No markets</td></tr>";return;}for(const key of keys){const[tf,coin]=key.split("|");const m=S.markets[key];const up=bookState(key,"UP"),dn=bookState(key,"DOWN");const tr=document.createElement("tr");tr.innerHTML=`<td>${tf}</td><td>${coin}</td><td>${esc((m.slug||m.question||"").slice(0,26))}</td><td>${up?cents(up.bestBid):"—"}</td><td>${up?cents(up.bestAsk):"—"}</td><td>${up?cents(mid(up.book)):"—"}</td><td>${dn?cents(dn.bestBid):"—"}</td><td>${dn?cents(dn.bestAsk):"—"}</td><td>${dn?cents(mid(dn.book)):"—"}</td>`;tb.appendChild(tr);}$("marketError").textContent=S.marketError||S.bookError||"";}
+function renderMarkets(){const tb=$("marketRows");tb.innerHTML="";const keys=Object.keys(S.markets).sort();if(!keys.length){tb.innerHTML="<tr><td colspan='9'>No markets</td></tr>";return;}for(const key of keys){const[tf,coin]=key.split("|");const m=S.markets[key];const up=bookState(key,"UP"),dn=bookState(key,"DOWN");const tr=document.createElement("tr");tr.innerHTML=`<td>${tf}</td><td>${coin}</td><td>${esc((m.slug||m.question||"").slice(0,28))}</td><td>${up?cents(up.bestBid):"—"}</td><td>${up?cents(up.bestAsk):"—"}</td><td>${up?cents(mid(up.book)):"—"}</td><td>${dn?cents(dn.bestBid):"—"}</td><td>${dn?cents(dn.bestAsk):"—"}</td><td>${dn?cents(mid(dn.book)):"—"}</td>`;tb.appendChild(tr);}$("marketError").textContent=S.marketError||S.bookError||"";}
 function renderTrades(){const open=openPositions();$("openCount").textContent=open.length;$("openCount2").textContent=open.length;$("closedCount").textContent=S.closed.length;let wins=0,pnl=0,exp=0;for(const t of S.closed){pnl+=t.pnl||0;if(t.pnl>0)wins++;}for(const t of open){exp+=C.stake;if(t.pnl)pnl+=t.pnl;}$("winRate").textContent=S.closed.length?((wins/S.closed.length)*100).toFixed(1)+"%":"—";$("netPnl").textContent=cash(pnl);$("exposure").textContent=cash(exp);const tb=$("tradeRows");tb.innerHTML="";for(const t of open){const tr=document.createElement("tr");tr.innerHTML=`<td>${t.tf}</td><td>${t.coin}</td><td>${t.direction}</td><td>${cents(t.entry)}</td><td>${cents(t.current)}</td><td class="${t.pnl>=0?"green":"red"}">${cash(t.pnl||0)}</td><td>OPEN</td>`;tb.appendChild(tr);}if(!open.length)tb.innerHTML="<tr><td colspan='7'>No open</td></tr>";const h=$("historyRows");h.innerHTML="";for(const t of S.closed.slice(0,40)){const tr=document.createElement("tr");tr.innerHTML=`<td>${new Date(t.exitTime).toLocaleTimeString()}</td><td>${t.tf}</td><td>${t.coin}</td><td>${t.direction}</td><td>${cents(t.entry)}</td><td>${cents(t.exit)}</td><td class="${t.pnl>=0?"green":"red"}">${cash(t.pnl)}</td><td>${t.exitReason}</td>`;h.appendChild(tr);}}
-function renderAudit(){$("auditCandidates").textContent=AUDIT.candidates;$("auditRejected").textContent=AUDIT.rejected;$("auditBest").textContent=S.bestSetup?S.bestSetup.tf+" "+S.bestSetup.sig.coin:"—";$("auditQuality").textContent=S.bestSetup?S.bestSetup.quality:"—";const tb=$("auditRows");tb.innerHTML="";for(const tf of["5m","15m","1h"]){const a=AUDIT.timeframe[tf];const wr=a.trades?((a.wins/a.trades)*100).toFixed(1)+"%":"—";const avg=a.trades?cash(a.pnl/a.trades):"—";const tr=document.createElement("tr");tr.innerHTML=`<td>${tf}</td><td>${a.trades}</td><td>${wr}</td><td>${cash(a.pnl)}</td><td>${avg}</td>`;tb.appendChild(tr);}const reasons=Object.entries(AUDIT.reasons).sort((a,b)=>b[1]-a[1]).slice(0,12);$("auditReasons").innerHTML=reasons.length?reasons.map(([r,c])=>`<div>${esc(r)} · ${c}</div>`).join(""):"None.";}
+function renderAudit(){$("auditCandidates").textContent=AUDIT.candidates;$("auditRejected").textContent=AUDIT.rejected;$("auditBest").textContent=S.bestSetup?S.bestSetup.tf+" "+S.bestSetup.sig.coin:"—";$("auditQuality").textContent=S.bestSetup?S.bestSetup.quality:"—";const reasons=Object.entries(AUDIT.reasons).sort((a,b)=>b[1]-a[1]).slice(0,15);$("auditReasons").innerHTML=reasons.length?reasons.map(([r,c])=>`<div>${esc(r)} · ${c}</div>`).join(""):"None.";}
 function updateDiagnostics(){const live=COINS.filter(c=>fresh(c)).length;$("coinStatus").textContent=live+"/"+COINS.length;$("coinDetail").textContent=S.feedError||"Coinbase";$("clock").textContent=new Date().toLocaleTimeString();const age=S.lastCoinMessage?Math.round((now()-S.lastCoinMessage)/1000)+"s ago":"never";$("diagnostics").textContent=`Prices: ${live}/4 (${age}) · Markets: ${Object.keys(S.markets).length} · Books: ${$("bookCount").textContent} · DynQ: ${S.currentDynQuality} · Reconnects: ${S.feedReconnects}`;}
 
-function showPopup(type,trade){$("popupType").textContent=type==="OPEN"?"PAPER OPEN":"PAPER CLOSE";$("popupTitle").textContent=type==="OPEN"?"NEW ENTRY":trade.exitReason;$("popupTf").textContent=trade.tf;$("popupPair").textContent=trade.coin;$("popupDirection").textContent=trade.direction;$("popupPrice").textContent=type==="OPEN"?cents(trade.entry):cents(trade.entry)+" → "+cents(trade.exit);$("popupReason").textContent=trade.reason||trade.exitReason||"";$("tradePopup").style.display="flex";const hist=$("notificationHistory");const line=document.createElement("div");line.textContent=new Date().toLocaleTimeString()+" · "+type+" "+trade.tf+" "+trade.coin+" "+trade.direction;hist.prepend(line);while(hist.children.length>30)hist.removeChild(hist.lastChild);if(S.soundEnabled){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=type==="OPEN"?900:400;g.gain.value=0.04;o.start();setTimeout(()=>{o.stop();ctx.close();},140);}catch{}}if(S.notificationsEnabled&&Notification.permission==="granted")new Notification("EyeTrade "+type,{body:trade.tf+" "+trade.coin+" "+trade.direction});}
+function showPopup(type,trade){$("popupType").textContent=type==="OPEN"?"PAPER OPEN":"PAPER CLOSE";$("popupTitle").textContent=type==="OPEN"?"NEW ENTRY":trade.exitReason;$("popupTf").textContent=trade.tf;$("popupPair").textContent=trade.coin;$("popupDirection").textContent=trade.direction;$("popupPrice").textContent=type==="OPEN"?cents(trade.entry):cents(trade.entry)+" → "+cents(trade.exit);$("popupReason").textContent=trade.reason||trade.exitReason||"";$("tradePopup").style.display="flex";const hist=$("notificationHistory");const line=document.createElement("div");line.textContent=new Date().toLocaleTimeString()+" · "+type+" "+trade.tf+" "+trade.coin+" "+trade.direction;hist.prepend(line);while(hist.children.length>25)hist.removeChild(hist.lastChild);if(S.soundEnabled){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=type==="OPEN"?880:420;g.gain.value=0.05;o.start();setTimeout(()=>{o.stop();ctx.close();},120);}catch{}}if(S.notificationsEnabled&&Notification.permission==="granted")new Notification("EyeTrade "+type,{body:trade.tf+" "+trade.coin+" "+trade.direction});}
 
-function saveState(){if(now()-S.lastSave<7000)return;S.lastSave=now();try{localStorage.setItem(C.storage,JSON.stringify({trades:S.trades,closed:S.closed.slice(0,200),consecutiveLosses:S.consecutiveLosses,cooldownUntil:S.cooldownUntil,currentDynQuality:S.currentDynQuality,audit:{candidates:AUDIT.candidates,rejected:AUDIT.rejected,reasons:AUDIT.reasons,timeframe:AUDIT.timeframe}}));}catch{}}
-function loadState(){try{const raw=localStorage.getItem(C.storage);if(!raw)return;const d=JSON.parse(raw);S.trades=d.trades||[];S.closed=d.closed||[];S.consecutiveLosses=d.consecutiveLosses||0;S.cooldownUntil=d.cooldownUntil||0;S.currentDynQuality=d.currentDynQuality||C.baseMinQuality;if(d.audit){AUDIT.candidates=d.audit.candidates||0;AUDIT.rejected=d.audit.rejected||0;AUDIT.reasons=d.audit.reasons||{};if(d.audit.timeframe)AUDIT.timeframe=d.audit.timeframe;}log("Restored");}catch{}}
+function saveState(){if(now()-S.lastSave<8000)return;S.lastSave=now();try{localStorage.setItem(C.storage,JSON.stringify({trades:S.trades,closed:S.closed.slice(0,200),consecutiveLosses:S.consecutiveLosses,cooldownUntil:S.cooldownUntil,currentDynQuality:S.currentDynQuality,audit:{candidates:AUDIT.candidates,rejected:AUDIT.rejected,reasons:AUDIT.reasons,timeframe:AUDIT.timeframe}}));}catch{}}
+function loadState(){try{const raw=localStorage.getItem(C.storage);if(!raw)return;const d=JSON.parse(raw);S.trades=d.trades||[];S.closed=d.closed||[];S.consecutiveLosses=d.consecutiveLosses||0;S.cooldownUntil=d.cooldownUntil||0;S.currentDynQuality=d.currentDynQuality||C.baseMinQuality;if(d.audit){AUDIT.candidates=d.audit.candidates||0;AUDIT.rejected=d.audit.rejected||0;AUDIT.reasons=d.audit.reasons||{};if(d.audit.timeframe)AUDIT.timeframe=d.audit.timeframe;}log("State restored");}catch{}}
 
 function init(){
   loadState();
   connectFeed();
   connectClob();
   discoverMarkets();
-  setInterval(()=>{if(now()-S.lastDiscovery>C.marketRefresh){S.lastDiscovery=now();discoverMarkets();}},10000);
-  setInterval(()=>{if(now()-S.lastBooks>C.bookRefresh){S.lastBooks=now();refreshBooks();}},800);
+  setInterval(()=>{if(now()-S.lastDiscovery>C.marketRefresh){S.lastDiscovery=now();discoverMarkets();}},8000);
+  setInterval(()=>{if(now()-S.lastBooks>C.bookRefresh){S.lastBooks=now();refreshBooks();}},700);
   setInterval(scan,C.scan);
-  setInterval(updateDiagnostics,800);
-  setInterval(saveState,12000);
+  setInterval(updateDiagnostics,700);
+  setInterval(saveState,10000);
   setInterval(()=>{
-    if(now()-S.lastCoinMessage>15000 && (!S.coinWS || S.coinWS.readyState!==1)){
-      log("Price feed stale, forcing reconnect");
+    if(now()-S.lastCoinMessage>12000){
+      log("Price feed stale → forcing reconnect");
+      S.forceFeed=true;
       connectFeed();
     }
-  },15000);
-  $("restart").onclick=()=>{log("Manual reconnect");connectFeed();connectClob();discoverMarkets();};
+  },10000);
+  $("restart").onclick=()=>{log("Manual full reconnect");S.forceFeed=true;connectFeed();connectClob();discoverMarkets();};
   $("refresh").onclick=()=>{discoverMarkets();refreshBooks();};
   $("clearHistory").onclick=()=>{if(confirm("Clear history?")){S.closed=[];AUDIT.timeframe={"5m":{trades:0,wins:0,losses:0,pnl:0},"15m":{trades:0,wins:0,losses:0,pnl:0},"1h":{trades:0,wins:0,losses:0,pnl:0}};saveState();renderTrades();renderAudit();}};
   $("popupClose").onclick=()=>$("tradePopup").style.display="none";
   $("toggleSound").onclick=()=>{S.soundEnabled=!S.soundEnabled;$("toggleSound").textContent="SOUND "+(S.soundEnabled?"ON":"OFF");};
-  $("enableAlerts").onclick=async()=>{if(!("Notification" in window))return;const p=await Notification.requestPermission();S.notificationsEnabled=p==="granted";$("alertStatus").textContent=S.notificationsEnabled?"Alerts on":"Denied";};
-  log("EyeTrade V75 started · Leader ≥ 85¢ required");
+  $("enableAlerts").onclick=async()=>{if(!("Notification" in window))return;const p=await Notification.requestPermission();S.notificationsEnabled=p==="granted";};
+  log("EyeTrade V76 started · Leader ≥ 72¢");
   renderTrades();
   renderAudit();
 }
